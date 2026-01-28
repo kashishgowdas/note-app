@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard | Note Flair</title>
+
+  <!-- Base styles (font, variables) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <!-- Dashboard specific styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body class="dashboard-bg">
+
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <div class="header-left">
+      <h2>Note Flair</h2>
+    </div>
+
+    <div class="header-right">
+      <span class="welcome-text">Hello, {{ name }}</span>
+      <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-container">
+
+    <!-- ACTION BAR -->
+    <section class="action-bar">
+      <button id="addNoteBtn" class="primary-btn">
+        + Add Note
+      </button>
+    </section>
+
+    <!-- NOTES GRID -->
+    <section id="notesContainer" class="notes-grid"></section>
+
+  </main>
+
+  <!-- ADD NOTE MODAL -->
+  <div id="noteModal" class="modal-overlay">
+    <div class="modal-card">
+      <h3>New Note</h3>
+
+      <input id="noteTitle" placeholder="Title" />
+      <textarea id="noteContent" placeholder="Write your note..."></textarea>
+
+      <select id="noteTag">
+        <option value="ideas">Ideas</option>
+        <option value="work">Work</option>
+        <option value="personal">Personal</option>
+        <option value="reminders">Reminders</option>
+      </select>
+
+      <div class="modal-actions">
+        <button id="saveNoteBtn" class="primary-btn">Save</button>
+        <button id="closeModalBtn" class="secondary-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/notes.js') }}"></script>
+</body>
+</html>
